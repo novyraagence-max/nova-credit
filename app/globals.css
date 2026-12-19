@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-foret: #0b3d2e;
+  --color-foret-2: #0f4d3a;
+  --color-emeraude: #10b981;
+  --color-vert: #047857;
+  --color-menthe: #6ee7b7;
+  --color-menthe-pale: #d1fae5;
+  --color-fond: #f7faf8;
+  --color-bord: #e1ebe6;
+  --color-encre: #0f1a16;
+  --color-gris: #3b4a44;
+  --color-retard: #b45309;
+  --color-retard-fond: #fef3c7;
+  --color-probleme: #b91c1c;
+  --color-probleme-fond: #fee2e2;
+  --font-titre: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--color-fond);
+  color: var(--color-encre);
+  font-family: var(--font-sans);
+}
+.chiffres {
+  font-variant-numeric: tabular-nums;
+}
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@utility carte {
+  @apply rounded-2xl border border-bord bg-white;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-medium transition-colors disabled:opacity-50;
+}
+@utility btn-principal {
+  @apply btn bg-foret text-white hover:bg-foret-2;
+}
+@utility btn-secondaire {
+  @apply btn border border-bord bg-white text-foret hover:bg-menthe-pale/40;
+}
+@utility btn-danger {
+  @apply btn border border-probleme-fond bg-white text-probleme hover:bg-probleme-fond;
+}
+@utility champ {
+  @apply min-h-11 w-full rounded-xl border border-bord bg-white px-3 text-[15px] text-encre outline-none focus:border-vert focus:ring-2 focus:ring-menthe-pale;
+}
+@utility etiquette {
+  @apply mb-1 block text-[13px] font-medium text-gris;
+}
+@utility titre-page {
+  @apply font-titre text-[28px] leading-tight font-semibold text-foret;
+}
+@utility titre-section {
+  @apply font-titre text-xl font-semibold text-foret;
+}
+@utility badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[13px] font-medium;
+}
+@utility badge-ok {
+  @apply badge bg-menthe-pale text-vert;
+}
+@utility badge-retard {
+  @apply badge bg-retard-fond text-retard;
+}
+@utility badge-probleme {
+  @apply badge bg-probleme-fond text-probleme;
+}
+@utility badge-neutre {
+  @apply badge bg-fond text-gris border border-bord;
+}

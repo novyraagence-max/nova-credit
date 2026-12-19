@@ -110,3 +110,13 @@ export function parId<T extends { id: string }>(liste: T[]): Map<string, T> {
 export function zonesDe(clients: Client[]): string[] {
   return [...new Set(clients.map((c) => c.zone || "Mixte"))].sort((a, b) => a.localeCompare(b, "fr"));
 }
+
+/** Premier jour du premier cycle de 30 jours ouvrables : le réglage, sinon la date du premier décaissement. */
+export async function chargerDebutCycles(): Promise<{ debut: Iso | null; regle: boolean }> {
+  const r = verifier(await supabase.from("parametres").select("debut_cycles").eq("id", 1).maybeSingle()) as { debut_cycles: Iso | null } | null;
+  if (r?.debut_cycles) return { debut: r.debut_cycles, regle: true };
+  const p = verifier(
+    await supabase.from("prets").select("date_decaissement").not("date_decaissement", "is", null).neq("statut", "annule").order("date_decaissement").limit(1),
+  ) as { date_decaissement: Iso }[];
+  return { debut: p[0]?.date_decaissement ?? null, regle: false };
+}

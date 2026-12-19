@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { Logo } from "./Logo";
-import { IcAccueil, IcClients, IcDecaisser, IcJour, IcReglages, IcSemaine } from "./Icones";
+import { IcAccueil, IcBilan, IcClients, IcDecaisser, IcJour, IcReglages, IcSemaine } from "./Icones";
 
 const LIENS = [
   { href: "/", label: "Accueil", court: "Accueil", Ic: IcAccueil },
@@ -14,6 +14,7 @@ const LIENS = [
   { href: "/semaine", label: "Fiches de la semaine", court: "Semaine", Ic: IcSemaine },
   { href: "/clients", label: "Clients", court: "Clients", Ic: IcClients },
   { href: "/decaissements", label: "Décaissements", court: "Décaisser", Ic: IcDecaisser },
+  { href: "/bilan", label: "Bilan et dîme", court: "Bilan", Ic: IcBilan },
   { href: "/parametres", label: "Réglages", court: "Réglages", Ic: IcReglages },
 ];
 

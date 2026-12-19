@@ -54,3 +54,6 @@ export const IcRecherche = ({ className = "size-5" }: P) => (
 export const IcSortie = ({ className = "size-5" }: P) => (
   <svg {...base} className={className}><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l4-4-4-4M14 12H4" /></svg>
 );
+export const IcBilan = ({ className = "size-6" }: P) => (
+  <svg {...base} className={className}><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg>
+);

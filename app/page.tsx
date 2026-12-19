@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { aujourdhui, etatPret, joursOuvresEntre, lundiDe, type Parametres, type PretResume } from "@/lib/calculs";
-import { chargerClients, chargerParametres, chargerPrets, chargerVersements, parId, type Client, type Versement } from "@/lib/donnees";
-import { d, dCourt, dLong, f, lireMontant, moisAnnee } from "@/lib/format";
+import { JOURS_CYCLE, aujourdhui, bornesCycle, cyclesParJour, etatPret, jourOuvreOuSuivant, joursOuvresEntre, lundiDe, type Parametres, type PretResume } from "@/lib/calculs";
+import { chargerClients, chargerDebutCycles, chargerParametres, chargerPrets, chargerVersements, parId, type Client, type Versement } from "@/lib/donnees";
+import { d, dCourt, dLong, f, lireMontant } from "@/lib/format";
 import { Chargement, Chiffre, Erreur, Vide } from "@/components/Ui";
 import { IcCloche, IcJour } from "@/components/Icones";
 
@@ -15,6 +15,7 @@ type Donnees = {
   prets: PretResume[];
   semaine: Versement[];
   beneficeMois: number;
+  cycle: { numero: number; jour: number } | null;
   beneficeTotal: number;
   dimesVersees: number;
   prevus: number;
@@ -25,16 +26,19 @@ export default function Accueil() {
   const [erreur, setErreur] = useState("");
   const jour = aujourdhui();
   const lundi = lundiDe(jour);
-  const debutMois = jour.slice(0, 8) + "01";
 
   const charger = useCallback(async () => {
     try {
+      const { debut } = await chargerDebutCycles();
+      const depart = debut ? jourOuvreOuSuivant(debut) : null;
+      const pos = depart && depart <= jour ? cyclesParJour(depart, jour).get(jour)! : null;
+      const debutCycle = depart && pos ? bornesCycle(depart, pos.cycle).debut : jour;
       const [params, clients, prets, semaine, bm, bt, dimes] = await Promise.all([
         chargerParametres(),
         chargerClients(),
         chargerPrets(["en_cours", "termine", "prevu"]),
         chargerVersements(lundi, jour),
-        supabase.rpc("benefices_par_jour", { debut: debutMois, fin: jour }),
+        supabase.rpc("benefices_par_jour", { debut: debutCycle, fin: jour }),
         supabase.rpc("benefices_par_jour", { debut: "2000-01-01", fin: jour }),
         supabase.from("dimes_versees").select("montant"),
       ]);
@@ -44,7 +48,8 @@ export default function Accueil() {
         clients: parId(clients),
         prets: prets.filter((p) => p.statut !== "prevu"),
         semaine,
-        beneficeMois: somme(bm),
+        beneficeMois: pos ? somme(bm) : 0,
+        cycle: pos ? { numero: pos.cycle + 1, jour: pos.jour } : null,
         beneficeTotal: somme(bt),
         dimesVersees: (dimes.data ?? []).reduce((s, l) => s + l.montant, 0),
         prevus: prets.filter((p) => p.statut === "prevu").length,
@@ -52,7 +57,7 @@ export default function Accueil() {
     } catch (e) {
       setErreur((e as Error).message);
     }
-  }, [lundi, jour, debutMois]);
+  }, [lundi, jour]);
 
   useEffect(() => {
     charger();
@@ -184,7 +189,7 @@ export default function Accueil() {
         </section>
 
         <BlocDime
-          mois={moisAnnee(jour)}
+          mois={donnees.cycle ? `cycle ${donnees.cycle.numero} (jour ${donnees.cycle.jour}/${JOURS_CYCLE})` : "cycle en cours"}
           beneficeMois={donnees.beneficeMois}
           beneficeTotal={donnees.beneficeTotal}
           taux={donnees.params.taux_dime}
@@ -234,7 +239,12 @@ function BlocDime(props: {
 
   return (
     <section className="carte p-4 md:p-5">
-      <h2 className="titre-section">Bénéfices et dîme</h2>
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="titre-section">Bénéfices et dîme</h2>
+        <Link href="/bilan" className="text-[14px] font-medium text-vert hover:underline">
+          Bilan par cycle
+        </Link>
+      </div>
       <p className="mb-3 text-[13px] text-gris">
         Bénéfice = la part d&apos;intérêt de chaque versement. Dîme = {props.taux} % des bénéfices seulement, jamais du capital.
       </p>
@@ -244,7 +254,7 @@ function BlocDime(props: {
           <dd className="chiffres font-titre text-xl font-semibold text-foret">{f(props.beneficeMois)}</dd>
         </div>
         <div>
-          <dt className="text-[13px] text-gris">Dîme du mois</dt>
+          <dt className="text-[13px] text-gris">Dîme du cycle</dt>
           <dd className="chiffres font-titre text-xl font-semibold text-foret">{f((props.beneficeMois * props.taux) / 100)}</dd>
         </div>
         <div>

@@ -170,3 +170,25 @@ export function etatPret(p: PretResume, jour: Iso, payeAujourdhui: boolean): Eta
 export function partBenefice(montantVerse: number, p: { montant: number; total_du: number }) {
   return p.total_du ? (montantVerse * (p.total_du - p.montant)) / p.total_du : 0;
 }
+
+// ---------- Cycles de 30 jours ouvrables ----------
+
+export const JOURS_CYCLE = 30;
+
+/** Bornes du cycle numéro `k` (0 = premier) qui commence au jour ouvré `debut`. */
+export function bornesCycle(debut: Iso, k: number): { debut: Iso; fin: Iso } {
+  const premier = nIemeJourOuvre(debut, k * JOURS_CYCLE + 1);
+  return { debut: premier, fin: nIemeJourOuvre(premier, JOURS_CYCLE) };
+}
+
+/** Pour chaque jour de `debut` à `fin`, le numéro du cycle (un dimanche suit le samedi qui le précède). */
+export function cyclesParJour(debut: Iso, fin: Iso): Map<Iso, { cycle: number; jour: number }> {
+  const carte = new Map<Iso, { cycle: number; jour: number }>();
+  let n = 0;
+  for (let d = debut; d <= fin; d = ajouterJours(d, 1)) {
+    if (!estDimanche(d)) n++;
+    if (n === 0) continue;
+    carte.set(d, { cycle: Math.floor((n - 1) / JOURS_CYCLE), jour: ((n - 1) % JOURS_CYCLE) + 1 });
+  }
+  return carte;
+}

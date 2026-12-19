@@ -8,6 +8,7 @@ import { chargerClients, chargerDebutCycles, chargerParametres, chargerPrets, ch
 import { d, dCourt, dLong, f, lireMontant } from "@/lib/format";
 import { Chargement, Chiffre, Erreur, Vide } from "@/components/Ui";
 import { IcCloche, IcJour } from "@/components/Icones";
+import { Alertes } from "@/components/Alertes";
 
 type Donnees = {
   params: Parametres;
@@ -109,6 +110,8 @@ export default function Accueil() {
           <IcJour className="size-5" /> Noter les versements du jour
         </Link>
       </div>
+
+      <Alertes banniere />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Chiffre accent titre="Reste à encaisser" valeur={f(vue.reste)} note={`${vue.enCours.length} prêt${vue.enCours.length > 1 ? "s" : ""} en cours`} />

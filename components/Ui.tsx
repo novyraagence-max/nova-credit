@@ -14,7 +14,7 @@ export function Chiffre({ titre, valeur, note, accent = false }: { titre: string
   return (
     <div className={`rounded-2xl p-4 ${accent ? "bg-foret text-white" : "carte"}`}>
       <p className={`text-[13px] font-medium ${accent ? "text-[#A7F3D0]" : "text-gris"}`}>{titre}</p>
-      <p className={`chiffres mt-1 font-titre text-[26px] leading-tight font-semibold ${accent ? "text-white" : "text-foret"}`}>{valeur}</p>
+      <p className={`chiffres mt-1 font-titre text-[26px] leading-tight font-semibold ${accent ? "text-white" : "text-titre"}`}>{valeur}</p>
       {note && <p className={`mt-0.5 text-[13px] ${accent ? "text-[#D1FAE5]" : "text-gris"}`}>{note}</p>}
     </div>
   );

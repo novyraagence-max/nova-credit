@@ -187,7 +187,7 @@ export function FormPret({ clientFixe, onFini, onAnnuler }: { clientFixe?: Clien
       </div>
 
       <label className="flex min-h-11 items-center gap-3 text-[15px]">
-        <input type="checkbox" className="size-5 accent-[#0B3D2E]" checked={cautionPayee} onChange={(e) => setCautionPayee(e.target.checked)} />
+        <input type="checkbox" className="size-5 accent-vert" checked={cautionPayee} onChange={(e) => setCautionPayee(e.target.checked)} />
         Caution payée par le client{calc ? ` (${f(calc.caution)})` : ""}
       </label>
 
@@ -195,30 +195,30 @@ export function FormPret({ clientFixe, onFini, onAnnuler }: { clientFixe?: Clien
         <div className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-xl bg-menthe-pale/50 p-4 text-[14px] sm:grid-cols-3">
           <p>
             <span className="block text-[13px] text-gris">À rembourser (+{params.taux_interet} %)</span>
-            <span className="chiffres font-semibold text-foret">{f(calc.total)}</span>
+            <span className="chiffres font-semibold text-titre">{f(calc.total)}</span>
           </p>
           <p>
             <span className="block text-[13px] text-gris">Caution ({params.taux_caution} %)</span>
-            <span className="chiffres font-semibold text-foret">{f(calc.caution)}</span>
+            <span className="chiffres font-semibold text-titre">{f(calc.caution)}</span>
           </p>
           <p>
             <span className="block text-[13px] text-gris">Versements</span>
-            <span className="chiffres font-semibold text-foret">
+            <span className="chiffres font-semibold text-titre">
               {calc.nbJours} × {f(versementJour)}
               {calc.dernierVersement !== versementJour && <span className="block text-[12px] font-normal text-gris">dernier : {f(calc.dernierVersement)}</span>}
             </span>
           </p>
           <p>
             <span className="block text-[13px] text-gris">Premier versement</span>
-            <span className="font-semibold text-foret">{d(dates.date_debut)}</span>
+            <span className="font-semibold text-titre">{d(dates.date_debut)}</span>
           </p>
           <p>
             <span className="block text-[13px] text-gris">Fin prévue</span>
-            <span className="font-semibold text-foret">{d(dates.date_fin_prevue)}</span>
+            <span className="font-semibold text-titre">{d(dates.date_fin_prevue)}</span>
           </p>
           <p>
             <span className="block text-[13px] text-gris">Bénéfice</span>
-            <span className="chiffres font-semibold text-foret">{f(calc.interet)}</span>
+            <span className="chiffres font-semibold text-titre">{f(calc.interet)}</span>
           </p>
         </div>
       )}

@@ -161,20 +161,20 @@ export default function Semaine() {
           <div className="grid grid-cols-3 gap-3">
             <div className="carte p-3">
               <p className="text-[13px] text-gris">Encaissé</p>
-              <p className="chiffres font-titre text-xl font-semibold text-foret">{f(fiche.totalSemaine)}</p>
+              <p className="chiffres font-titre text-xl font-semibold text-titre">{f(fiche.totalSemaine)}</p>
             </div>
             <div className="carte p-3">
               <p className="text-[13px] text-gris">Bénéfice</p>
-              <p className="chiffres font-titre text-xl font-semibold text-foret">{f(fiche.beneficeSemaine)}</p>
+              <p className="chiffres font-titre text-xl font-semibold text-titre">{f(fiche.beneficeSemaine)}</p>
             </div>
             <div className="carte p-3">
               <p className="text-[13px] text-gris">Dîme ({donnees.params.taux_dime} %)</p>
-              <p className="chiffres font-titre text-xl font-semibold text-foret">{f(fiche.dimeSemaine)}</p>
+              <p className="chiffres font-titre text-xl font-semibold text-titre">{f(fiche.dimeSemaine)}</p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-xl border border-bord bg-white p-1" role="tablist">
+            <div className="inline-flex rounded-xl border border-bord bg-surface p-1" role="tablist">
               {(["versement", "reste"] as const).map((v) => (
                 <button
                   key={v}
@@ -211,7 +211,7 @@ export default function Semaine() {
                   {fiche.lignes.map((l, i) => (
                     <tr key={l.p.id} className="border-t border-bord">
                       <td className="px-2 py-1 text-center text-gris">{i + 1}</td>
-                      <td className="sticky left-0 bg-white px-3 py-1">
+                      <td className="sticky left-0 bg-surface px-3 py-1">
                         <Link href={`/clients/${l.c.id}`} className="font-medium hover:text-vert">
                           {l.c.nom}
                         </Link>
@@ -235,7 +235,7 @@ export default function Semaine() {
                   ))}
                 </tbody>
                 <tfoot>
-                  <tr className="border-t-2 border-foret bg-menthe-pale font-semibold text-foret">
+                  <tr className="border-t-2 border-foret bg-menthe-pale font-semibold text-titre">
                     <td />
                     <td className="sticky left-0 bg-menthe-pale px-3 py-2.5">TOTAL</td>
                     {(vue === "versement" ? fiche.totauxVersements : fiche.totauxRestes).map((t, k) => (
@@ -262,7 +262,7 @@ function CelluleVersement({ valeur, label, onChange }: { valeur: number; label: 
   useEffect(() => setTexte(valeur ? f(valeur, false) : ""), [valeur]);
   return (
     <input
-      className="h-9 w-full min-w-20 rounded-lg border border-transparent bg-transparent px-2 text-right outline-none hover:border-bord focus:border-vert focus:bg-white"
+      className="h-9 w-full min-w-20 rounded-lg border border-transparent bg-transparent px-2 text-right outline-none hover:border-bord focus:border-vert focus:bg-surface"
       inputMode="numeric"
       aria-label={label}
       placeholder="—"

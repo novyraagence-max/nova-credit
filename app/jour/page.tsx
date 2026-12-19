@@ -87,7 +87,7 @@ export default function Jour() {
         </div>
         <div className="carte px-4 py-3 text-right">
           <p className="text-[13px] text-gris">Encaissé ce jour</p>
-          <p className="chiffres font-titre text-2xl font-semibold text-foret">{f(total)}</p>
+          <p className="chiffres font-titre text-2xl font-semibold text-titre">{f(total)}</p>
           <p className="text-[13px] text-gris">{nbPayes} sur {lignes.length} clients</p>
         </div>
       </div>

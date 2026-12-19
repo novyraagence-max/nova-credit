@@ -90,7 +90,7 @@ export default function Clients() {
         ).map(([v, t]) => (
           <button
             key={v}
-            className={`min-h-10 rounded-full border px-4 text-[14px] font-medium ${filtre === v ? "border-foret bg-foret text-white" : "border-bord bg-white text-gris"}`}
+            className={`min-h-10 rounded-full border px-4 text-[14px] font-medium ${filtre === v ? "border-foret bg-foret text-white" : "border-bord bg-surface text-gris"}`}
             onClick={() => setFiltre(v)}
             aria-pressed={filtre === v}
           >
@@ -108,7 +108,7 @@ export default function Clients() {
               <Link href={`/clients/${c.id}`} className="carte flex h-full flex-col gap-2 p-4 hover:border-vert">
                 <div className="flex items-start justify-between gap-2">
                   <span>
-                    <span className="font-titre text-lg font-semibold text-foret">{c.nom}</span>
+                    <span className="font-titre text-lg font-semibold text-titre">{c.nom}</span>
                     <span className="block text-[13px] text-gris">
                       {c.zone}
                       {c.telephone ? ` · ${c.telephone}` : ""}

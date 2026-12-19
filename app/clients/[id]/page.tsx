@@ -145,7 +145,7 @@ function CartePret({ p, onChange }: { p: PretResume; onChange: () => void }) {
     <article className="carte flex flex-col gap-4 p-4 md:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
-          <p className="chiffres font-titre text-2xl font-semibold text-foret">{f(p.montant)}</p>
+          <p className="chiffres font-titre text-2xl font-semibold text-titre">{f(p.montant)}</p>
           <p className="text-[14px] text-gris">
             Rendra {f(p.total_du)} · {f(p.versement_jour)} par jour
           </p>
@@ -189,13 +189,13 @@ function CartePret({ p, onChange }: { p: PretResume; onChange: () => void }) {
       <div className="flex flex-col gap-2 rounded-xl bg-fond p-3">
         <p className="text-[14px] font-medium">Caution : {f(p.caution)}</p>
         <label className="flex min-h-10 items-center gap-3 text-[15px]">
-          <input type="checkbox" className="size-5 accent-[#0B3D2E]" checked={p.caution_payee} onChange={(ev) => maj({ caution_payee: ev.target.checked })} />
+          <input type="checkbox" className="size-5 accent-vert" checked={p.caution_payee} onChange={(ev) => maj({ caution_payee: ev.target.checked })} />
           Payée par le client
         </label>
         <label className="flex min-h-10 items-center gap-3 text-[15px]">
           <input
             type="checkbox"
-            className="size-5 accent-[#0B3D2E]"
+            className="size-5 accent-vert"
             checked={p.caution_rendue}
             disabled={!p.caution_payee}
             onChange={(ev) => maj({ caution_rendue: ev.target.checked, caution_rendue_le: ev.target.checked ? jour : null })}

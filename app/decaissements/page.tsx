@@ -97,7 +97,7 @@ export default function Decaissements() {
                       Décaissé le {d(p.date_decaissement)} · 1er versement {d(p.date_debut)} · fin prévue {d(p.date_fin_prevue)}
                     </span>
                   </span>
-                  <span className="chiffres font-medium text-foret">{f(p.montant)}</span>
+                  <span className="chiffres font-medium text-titre">{f(p.montant)}</span>
                 </Link>
               </li>
             ))}
@@ -126,7 +126,7 @@ function CartePrevu({ p, c, onChange }: { p: PretResume; c: Client | undefined; 
     <li className="carte flex flex-col gap-3 p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <Link href={`/clients/${p.client_id}`} className="font-titre text-lg font-semibold text-foret hover:underline">
+          <Link href={`/clients/${p.client_id}`} className="font-titre text-lg font-semibold text-titre hover:underline">
             {c?.nom ?? "—"}
           </Link>
           <p className="text-[13px] text-gris">
@@ -134,7 +134,7 @@ function CartePrevu({ p, c, onChange }: { p: PretResume; c: Client | undefined; 
           </p>
         </div>
         <div className="text-right">
-          <p className="chiffres font-titre text-xl font-semibold text-foret">{f(p.montant)}</p>
+          <p className="chiffres font-titre text-xl font-semibold text-titre">{f(p.montant)}</p>
           <p className={`text-[13px] ${enRetard ? "text-retard" : "text-gris"}`}>prévu {dLong(p.date_prevue)}</p>
         </div>
       </div>
@@ -142,7 +142,7 @@ function CartePrevu({ p, c, onChange }: { p: PretResume; c: Client | undefined; 
         Rendra <span className="chiffres font-medium text-encre">{f(p.total_du)}</span> à {f(p.versement_jour)} par jour
       </p>
       <label className="flex min-h-11 items-center gap-3 text-[15px]">
-        <input type="checkbox" className="size-5 accent-[#0B3D2E]" checked={p.caution_payee} disabled={envoi} onChange={(e) => maj({ caution_payee: e.target.checked })} />
+        <input type="checkbox" className="size-5 accent-vert" checked={p.caution_payee} disabled={envoi} onChange={(e) => maj({ caution_payee: e.target.checked })} />
         Caution de {f(p.caution)} payée
       </label>
 

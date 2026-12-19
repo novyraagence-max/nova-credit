@@ -19,7 +19,7 @@ export function Logo({ taille = 40, inverse = false }: { taille?: number; invers
     <span className="inline-flex items-center gap-2.5" aria-label="Nova Crédit">
       <Icone taille={taille} inverse={inverse} />
       <span className="flex flex-col leading-none">
-        <span className={`font-titre font-semibold ${inverse ? "text-white" : "text-foret"}`} style={{ fontSize: taille * 0.55 }}>
+        <span className={`font-titre font-semibold ${inverse ? "text-white" : "text-titre"}`} style={{ fontSize: taille * 0.55 }}>
           nova
         </span>
         <span className={`font-titre font-light ${inverse ? "text-[#A7F3D0]" : "text-vert"}`} style={{ fontSize: taille * 0.3 }}>

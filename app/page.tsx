@@ -254,11 +254,11 @@ function BlocDime(props: {
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-[15px]">
         <div>
           <dt className="text-[13px] text-gris">Bénéfice · {props.mois}</dt>
-          <dd className="chiffres font-titre text-xl font-semibold text-foret">{f(props.beneficeMois)}</dd>
+          <dd className="chiffres font-titre text-xl font-semibold text-titre">{f(props.beneficeMois)}</dd>
         </div>
         <div>
           <dt className="text-[13px] text-gris">Dîme du cycle</dt>
-          <dd className="chiffres font-titre text-xl font-semibold text-foret">{f((props.beneficeMois * props.taux) / 100)}</dd>
+          <dd className="chiffres font-titre text-xl font-semibold text-titre">{f((props.beneficeMois * props.taux) / 100)}</dd>
         </div>
         <div>
           <dt className="text-[13px] text-gris">Bénéfice depuis le début</dt>
@@ -274,7 +274,7 @@ function BlocDime(props: {
       <form onSubmit={noter} className="mt-4 flex flex-wrap items-end gap-2 border-t border-bord pt-4">
         <div className="min-w-40 flex-1">
           <label className="etiquette" htmlFor="dime">
-            Reste à donner : <span className="chiffres font-semibold text-foret">{f(props.dimeReste)}</span>
+            Reste à donner : <span className="chiffres font-semibold text-titre">{f(props.dimeReste)}</span>
           </label>
           <input id="dime" className="champ chiffres" inputMode="numeric" placeholder="Montant donné" value={montant} onChange={(e) => setMontant(e.target.value)} />
         </div>

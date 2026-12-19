@@ -3,6 +3,8 @@
 @theme {
   --color-foret: #0b3d2e;
   --color-foret-2: #0f4d3a;
+  --color-titre: #0b3d2e;
+  --color-surface: #ffffff;
   --color-emeraude: #10b981;
   --color-vert: #047857;
   --color-menthe: #6ee7b7;
@@ -22,6 +24,25 @@
 html {
   -webkit-text-size-adjust: 100%;
 }
+
+/* Mode sombre : classe « sombre » posée sur <html> (choix dans Réglages, ou suit le téléphone). */
+html.sombre {
+  color-scheme: dark;
+  --color-foret: #0e4a38;
+  --color-foret-2: #135c46;
+  --color-titre: #a7f3d0;
+  --color-surface: #121d19;
+  --color-vert: #34d399;
+  --color-menthe-pale: #133a2e;
+  --color-fond: #0a1210;
+  --color-bord: #24352e;
+  --color-encre: #e7efea;
+  --color-gris: #a5b5ae;
+  --color-retard: #fbbf24;
+  --color-retard-fond: #3b2c0c;
+  --color-probleme: #f87171;
+  --color-probleme-fond: #3d1717;
+}
 body {
   background: var(--color-fond);
   color: var(--color-encre);
@@ -37,7 +58,7 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 @utility carte {
-  @apply rounded-2xl border border-bord bg-white;
+  @apply rounded-2xl border border-bord bg-surface;
 }
 @utility btn {
   @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-[15px] font-medium transition-colors disabled:opacity-50;
@@ -46,22 +67,22 @@ input[type="number"]::-webkit-outer-spin-button {
   @apply btn bg-foret text-white hover:bg-foret-2;
 }
 @utility btn-secondaire {
-  @apply btn border border-bord bg-white text-foret hover:bg-menthe-pale/40;
+  @apply btn border border-bord bg-surface text-titre hover:bg-menthe-pale/40;
 }
 @utility btn-danger {
-  @apply btn border border-probleme-fond bg-white text-probleme hover:bg-probleme-fond;
+  @apply btn border border-probleme-fond bg-surface text-probleme hover:bg-probleme-fond;
 }
 @utility champ {
-  @apply min-h-11 w-full rounded-xl border border-bord bg-white px-3 text-[15px] text-encre outline-none focus:border-vert focus:ring-2 focus:ring-menthe-pale;
+  @apply min-h-11 w-full rounded-xl border border-bord bg-surface px-3 text-[15px] text-encre outline-none focus:border-vert focus:ring-2 focus:ring-menthe-pale;
 }
 @utility etiquette {
   @apply mb-1 block text-[13px] font-medium text-gris;
 }
 @utility titre-page {
-  @apply font-titre text-[28px] leading-tight font-semibold text-foret;
+  @apply font-titre text-[28px] leading-tight font-semibold text-titre;
 }
 @utility titre-section {
-  @apply font-titre text-xl font-semibold text-foret;
+  @apply font-titre text-xl font-semibold text-titre;
 }
 @utility badge {
   @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-[13px] font-medium;

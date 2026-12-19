@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { suivreTelephone } from "@/lib/theme";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
 import { Logo } from "./Logo";
@@ -33,7 +34,11 @@ export function Coquille({ children }: { children: React.ReactNode }) {
     supabase.auth.getSession().then(({ data }) => setSession(data.session));
     const { data } = supabase.auth.onAuthStateChange((_e, s) => setSession(s));
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-    return () => data.subscription.unsubscribe();
+    const arreterTheme = suivreTelephone();
+    return () => {
+      data.subscription.unsubscribe();
+      arreterTheme();
+    };
   }, []);
 
   useEffect(() => {
@@ -78,7 +83,7 @@ export function Coquille({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh md:flex">
       {/* Menu latéral (ordinateur) */}
-      <aside className="hidden w-64 shrink-0 flex-col gap-1 border-r border-bord bg-white p-4 md:flex md:sticky md:top-0 md:h-dvh">
+      <aside className="hidden w-64 shrink-0 flex-col gap-1 border-r border-bord bg-surface p-4 md:flex md:sticky md:top-0 md:h-dvh">
         <Link href="/" className="mb-6 px-2 pt-2">
           <Logo taille={40} />
         </Link>
@@ -97,7 +102,7 @@ export function Coquille({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* En-tête (téléphone) */}
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-bord bg-white/95 px-4 py-2.5 backdrop-blur md:hidden">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-bord bg-surface/95 px-4 py-2.5 backdrop-blur md:hidden">
         <Link href="/">
           <Logo taille={34} />
         </Link>
@@ -116,7 +121,7 @@ export function Coquille({ children }: { children: React.ReactNode }) {
 
       {/* Barre du bas (téléphone) */}
       <nav
-        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-bord bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-bord bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
         aria-label="Navigation"
       >
         {LIENS.slice(0, 5).map(({ href, court, Ic }) => (
@@ -124,7 +129,7 @@ export function Coquille({ children }: { children: React.ReactNode }) {
             key={href}
             href={href}
             className={`flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
-              actif(chemin, href) ? "text-foret" : "text-gris/80"
+              actif(chemin, href) ? "text-titre" : "text-gris/80"
             }`}
           >
             <span className={`grid h-7 w-12 place-items-center rounded-full ${actif(chemin, href) ? "bg-menthe-pale" : ""}`}>

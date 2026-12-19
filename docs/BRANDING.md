@@ -103,3 +103,22 @@ L'étoile rappelle le sens du mot *nova* : une nouvelle étoile, un nouveau dép
 ---
 
 *Planches de référence (les 3 pistes, les couleurs et les polices) : https://claude.ai/artifact/D2fBk2VtzGAAQFJPY6C9zC*
+
+## Mode sombre
+
+Réglages → Affichage : Automatique (suit le téléphone), Clair ou Sombre. Le choix est gardé sur l'appareil.
+
+| Rôle | Clair | Sombre |
+|---|---|---|
+| Fond de page | #F7FAF8 | #0A1210 |
+| Cartes, menus | #FFFFFF | #121D19 |
+| Bordures | #E1EBE6 | #24352E |
+| Titres | #0B3D2E | #A7F3D0 |
+| Texte | #0F1A16 | #E7EFEA |
+| Texte secondaire | #3B4A44 | #A5B5AE |
+| Vert (liens, montants) | #047857 | #34D399 |
+| Fond vert (boutons, carte principale) | #0B3D2E | #0E4A38 |
+| Retard | #B45309 sur #FEF3C7 | #FBBF24 sur #3B2C0C |
+| Problème | #B91C1C sur #FEE2E2 | #F87171 sur #3D1717 |
+
+Le logo ne change pas : le carré vert forêt reste lisible sur fond sombre.

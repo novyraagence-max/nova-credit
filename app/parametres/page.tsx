@@ -7,6 +7,7 @@ import { chargerBareme, chargerParametres } from "@/lib/donnees";
 import { f, lireMontant } from "@/lib/format";
 import { Chargement, Erreur } from "@/components/Ui";
 import { Alertes } from "@/components/Alertes";
+import { choisirTheme, lireTheme, type Theme } from "@/lib/theme";
 import { IcCloche, IcPlus, IcSortie } from "@/components/Icones";
 
 export default function Reglages() {
@@ -94,6 +95,8 @@ export default function Reglages() {
         </ul>
       </section>
 
+      <Affichage />
+
       <Alertes />
 
       <section className="carte flex flex-col gap-3 p-4 md:p-6">
@@ -147,5 +150,40 @@ function LigneBaremeEdit({ ligne, params, onSave, onDelete }: { ligne?: LigneBar
         )}
       </div>
     </li>
+  );
+}
+
+function Affichage() {
+  const [theme, setTheme] = useState<Theme>("auto");
+  useEffect(() => setTheme(lireTheme()), []);
+
+  const choix: { v: Theme; label: string }[] = [
+    { v: "auto", label: "Automatique" },
+    { v: "clair", label: "Clair" },
+    { v: "sombre", label: "Sombre" },
+  ];
+
+  return (
+    <section className="carte flex flex-col gap-3 p-4 md:p-6">
+      <h2 className="titre-section">Affichage</h2>
+      <p className="text-[14px] text-gris">Automatique suit le réglage clair ou sombre de votre téléphone.</p>
+      <div className="inline-flex self-start rounded-xl border border-bord bg-fond p-1" role="radiogroup" aria-label="Thème">
+        {choix.map(({ v, label }) => (
+          <button
+            key={v}
+            type="button"
+            role="radio"
+            aria-checked={theme === v}
+            onClick={() => {
+              setTheme(v);
+              choisirTheme(v);
+            }}
+            className={`min-h-10 rounded-lg px-4 text-[14px] font-medium ${theme === v ? "bg-foret text-white" : "text-gris"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }

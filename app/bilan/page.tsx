@@ -125,7 +125,7 @@ export default function Bilan() {
         <>
           <section className="carte space-y-3 p-4 md:p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 className="font-titre text-lg font-semibold text-foret">
+              <h2 className="font-titre text-lg font-semibold text-titre">
                 Cycle {vue.enCours.numero} · jour {vue.actuel.jour} sur {JOURS_CYCLE}
               </h2>
               <p className="text-[14px] text-gris">
@@ -176,7 +176,7 @@ export default function Bilan() {
                       </td>
                       <td className="py-2.5 pr-3 text-right">{f(c.decaisse)}</td>
                       <td className="py-2.5 pr-3 text-right">{f(c.encaisse)}</td>
-                      <td className="py-2.5 pr-3 text-right font-semibold text-foret">{f(c.benefice)}</td>
+                      <td className="py-2.5 pr-3 text-right font-semibold text-titre">{f(c.benefice)}</td>
                       <td className="py-2.5 pr-3 text-right">{f(c.dime)}</td>
                       <td className="py-2.5 text-right">{f(c.dimeDonnee)}</td>
                     </tr>
